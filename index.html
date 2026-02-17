@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To The Moon And Back 💙</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background: radial-gradient(circle at top, #020111, #000000 70%);
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  height:100vh;
+  font-family: Arial, sans-serif;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+}
+
+/* Stars */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.3;}
+  to{opacity:1;}
+}
+
+/* 🌍 Earth */
+.earth{
+  position:absolute;
+  top:60px;
+  right:100px;
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 30%, #4facfe 20%, #0066cc 60%, #003366 100%);
+  box-shadow:0 0 50px #4facfe;
+  overflow:hidden;
+}
+
+/* Continents */
+.earth::before{
+  content:"";
+  position:absolute;
+  width:80px;
+  height:50px;
+  background:#2ecc71;
+  border-radius:50%;
+  top:40px;
+  left:20px;
+  transform:rotate(20deg);
+}
+
+.earth::after{
+  content:"";
+  position:absolute;
+  width:60px;
+  height:40px;
+  background:#27ae60;
+  border-radius:50%;
+  top:70px;
+  right:15px;
+  transform:rotate(-30deg);
+}
+
+/* Clouds */
+.cloud{
+  position:absolute;
+  width:40px;
+  height:20px;
+  background:white;
+  border-radius:20px;
+  opacity:0.6;
+}
+
+/* Moon surface */
+.moon-surface{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:180px;
+  background:#d9d9d9;
+  border-top-left-radius:50% 40%;
+  border-top-right-radius:50% 40%;
+  box-shadow: inset 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Title */
+h1{
+  position:absolute;
+  top:20px;
+  width:100%;
+}
+
+.instructions{
+  position:absolute;
+  top:70px;
+  width:100%;
+}
+
+/* 🍫 Double Dutch Truffle Cake */
+.cake{
+  position:absolute;
+  bottom:140px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.layer{
+  width:220px;
+  height:90px;
+  background:#4b2e2e;
+  border-radius:20px;
+  position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Cream layer */
+.layer:after{
+  content:"";
+  position:absolute;
+  top:45px;
+  width:100%;
+  height:10px;
+  background:#f5c6aa;
+}
+
+/* Chocolate drip */
+.drip{
+  position:absolute;
+  top:0;
+  width:100%;
+  height:35px;
+  background:#2d1a1a;
+  border-top-left-radius:20px;
+  border-top-right-radius:20px;
+}
+
+/* Candle */
+.candle{
+  width:20px;
+  height:60px;
+  background:white;
+  position:absolute;
+  left:100px;
+  top:-75px;
+  border-radius:5px;
+}
+
+.flame{
+  width:20px;
+  height:20px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-20px;
+  left:0;
+  box-shadow:0 0 20px yellow;
+  animation:flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(1);}
+  to{transform:scale(1.2);}
+}
+
+#message{
+  position:absolute;
+  bottom:230px;
+  width:100%;
+  font-size:20px;
+  display:none;
+  animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>happy 1 month love 💙</h1>
+<p class="instructions">blow the candle babyyy</p>
+
+<div class="earth"></div>
+
+<div class="cake">
+  <div class="candle">
+    <div class="flame" id="flame"></div>
+  </div>
+  <div class="layer">
+    <div class="drip"></div>
+  </div>
+</div>
+
+<div class="moon-surface"></div>
+
+<div id="message">
+  one month already???? you know it feels like we have known each other forever and you have no idea how much i love you and thank you for literally existing like ahahahaha you’re so hot + pretty + wifey material like aisa combo is v v v rare and i’m so lucky i can’t wait to spend my life with you 💗
+i love you to the moon and back 🌙💙
+</div>
+
+<script>
+
+/* Stars */
+for(let i=0;i<100;i++){
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.top = Math.random()*100+"vh";
+  star.style.left = Math.random()*100+"vw";
+  star.style.animationDuration = (Math.random()*2+1)+"s";
+  document.body.appendChild(star);
+}
+
+/* Blow detection */
+navigator.mediaDevices.getUserMedia({ audio: true })
+.then(function(stream) {
+  const audioContext = new AudioContext();
+  const microphone = audioContext.createMediaStreamSource(stream);
+  const analyser = audioContext.createAnalyser();
+  microphone.connect(analyser);
+  analyser.fftSize = 256;
+  const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+  function detectBlow() {
+    analyser.getByteFrequencyData(dataArray);
+    let volume = dataArray.reduce((a,b)=>a+b)/dataArray.length;
+
+    if(volume > 60){
+      document.getElementById("flame").style.display = "none";
+      document.getElementById("message").style.display = "block";
+    }
+    requestAnimationFrame(detectBlow);
+  }
+
+  detectBlow();
+});
+</script>
+
+</body>
+</html>
